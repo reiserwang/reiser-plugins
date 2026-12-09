@@ -15,7 +15,7 @@ Read this file, then read exactly one `templates/<name>/TEMPLATE.md`. Everything
 |---|---|---|---|
 | **ANA Blue** — [`templates/ana-blue/`](templates/ana-blue/TEMPLATE.md) | white `#FFFFFF` | deep blue `#0B318F` | Anything going out under the organisation's mark: board, regulator, investor briefing, customer, partner, ESG |
 | **Yukima 雪間** — [`templates/yukima/`](templates/yukima/TEMPLATE.md) | cool blue-grey `#F1F6FA` | slate `#4B6F87` | Research write-ups, ESG and sustainability reporting, long-form analysis — a quieter, more natural register |
-| **Reiser Warm** — [`templates/reiser-warm/`](templates/reiser-warm/TEMPLATE.md) | warm cream `#F5F1ED` | coral `#CC785C` | Personal work, drafts, internal thinking documents, anything that is not brand-facing |
+| **Reiser Warm** — [`templates/reiser-warm/`](templates/reiser-warm/TEMPLATE.md) | warm cream `#F5F1ED` | coral `#CC785C`, plus a six-colour secondary family for chapters | Personal work, drafts, internal thinking documents, anything that is not brand-facing |
 | **SKS Dark** — [`templates/sks-dark/`](templates/sks-dark/TEMPLATE.md) | midnight `#1A293A` | amber `#B57319` | Screen-first material where a dark field is the point: on-stage and on-screen decks, product and platform walkthroughs, launch and demo sets, operations views. Not for print — use ANA Blue there |
 | **SKS Blue** — [`templates/sks-blue/`](templates/sks-blue/TEMPLATE.md) | **two fields** — white `#FFFFFF` and midnight `#080D1A` | blue `#2F55F0` | Product and platform material that has to sit next to the live product site. Ships a light and a dark `.pptx` sharing one accent, one grid and one chart ramp |
 
@@ -25,7 +25,7 @@ Read this file, then read exactly one `templates/<name>/TEMPLATE.md`. Everything
 
 Where they diverge:
 
-- **Reiser Warm's coral cannot be text** (2.92:1 on cream), so its accent band is unambiguous.
+- **Reiser Warm's coral cannot be text** (2.92:1 on cream), so its accent band is unambiguous. Its **secondary family** (olive, fig, heather, sky, cactus, oat) colours Section Dividers and chapter markers only; each has a derived text-safe variant, and every one takes charcoal text, never white.
 - **ANA Blue's deep blue is text-safe** (11.35:1) and **Yukima's slate is too** (4.92:1), so in both the accent sits in the 30% when it is type and the 10% when it is area. The ceiling governs the accent as area, not as type.
 - **Yukima's source palette contains no ink at all** — its darkest colour is 4.92:1 — so both its inks are derived by darkening the accent hue. Reiser Warm needed the same treatment for its muted ink.
 - **SKS Blue is the only template with two fields.** One accent `#2F55F0`, one grid, one chart ramp, two `.pptx` files. On white the accent is text-safe at 5.71:1 and occupies both bands; on `#080D1A` it drops to 3.40:1 and is area-only, with `#8CB8FF` carrying the accent as type. Its three divider layouts are identical in both files — that is the join. Its chart ramp is pitched at one luminance so it clears 3.5:1 on all six surfaces and never changes hue across a restyle, which costs it text safety in both themes.

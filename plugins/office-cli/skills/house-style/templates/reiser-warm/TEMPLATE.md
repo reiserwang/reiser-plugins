@@ -61,6 +61,15 @@ Arial for Latin, 微軟正黑體 for 中文. Same scale as `ana-blue` — see [`
 
 Coral is a mid-tone; it wants dark text. The Cover, Section Divider, Closing and Action Items header in this template all set charcoal on coral for exactly this reason. If you hand-build an accent-filled block with `deck-build`, use `d.accent_pair("body")` and let the builder resolve it rather than hardcoding white — `accent_ink` is charcoal in `theme.json`, not the usual white.
 
+
+## Chapters and the secondary family (v0.15)
+
+A deck with more than about eight content slides should be split into chapters, each opened by a **Section Divider** in the next secondary colour: Olive → Fig → Heather → Sky → Cactus → Oat. The divider is full-bleed in that colour with charcoal type: a Georgia numeral (`01`, 120pt), a "Chapter N · 章節" chip, the chapter title in Georgia 44pt, and one line saying what the chapter answers. The colour then follows the chapter: the eyebrow on each of its content slides takes the colour's text-safe variant, and a `96 × 4` tab in the chapter colour sits on the left end of the coral title rule. Tokens and ratios are in [`palette.md`](palette.md) § Secondary.
+
+The **Cover** keeps the coral field. Set its title in Georgia regular 54pt charcoal with the 中文 title under it in 微軟正黑體 bold, a cream `120 × 3` rule, and the author and date bottom-left in 14pt. A serif display line against Arial body is the one deliberate type contrast in this template.
+
+When the secondaries code categories instead (one colour per product or team), assign them once and keep them for the whole deck; never let a category colour and a chapter colour collide on the same slide.
+
 ## Standing furniture
 
 | Element | Position | Spec |
@@ -71,7 +80,7 @@ Coral is a mid-tone; it wants dark text. The Cover, Section Divider, Closing and
 | Footer | `56, 772` | 13pt `#5C5650` — `{{ORG}}  \|  {{DECK_TITLE}}` |
 | Page number | `1324, 772` | 13pt `#5C5650`, right-aligned |
 
-Three layouts substitute their own furniture: **Cover**, **Section Divider** and **Closing** are full-bleed `#CC785C` with charcoal `#1F1E1D` text; Cover and Section Divider carry a short **cream `#F5F1ED`** underline rule (`120 × 3` and `100 × 3`), and Closing carries none. Two more ship deliberately bare: **Quote** (warm-grey `#E8E4DF` field, a 130pt `#915542` opening glyph, footer and page number only) and **Blank** (title rule, footer and page number only).
+Three layouts substitute their own furniture: **Cover**, **Section Divider** and **Closing** are full-bleed `#CC785C` with charcoal `#1F1E1D` text (in a chaptered deck the Section Divider takes its chapter colour instead — see above); Cover and Section Divider carry a short **cream `#F5F1ED`** underline rule (`120 × 3` and `100 × 3`), and Closing carries none. Two more ship deliberately bare: **Quote** (warm-grey `#E8E4DF` field, a 130pt `#915542` opening glyph, footer and page number only) and **Blank** (title rule, footer and page number only).
 
 One substitution is **not** a straight swap. The Two-Column Compare "Before" band is muted ink `#5C5650`, not the accent — charcoal on it is 2.30:1 and fails, so its label is cream `#F5F1ED` (6.44:1), exactly as ANA Blue uses white there. "Coral takes dark text" applies to the coral band only.
 

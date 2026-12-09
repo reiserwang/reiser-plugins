@@ -54,6 +54,18 @@ Surfaces: `#F5F1ED` · `#E8E4DF` · `#FBF9F6` · accent field `#CC785C`
 | cat gold | `#C28E3D` | categorical | 2.58 | 2.30 | 2.76 | 1.13 | **fill only** |
 | cat violet | `#8B7BAB` | categorical | 3.39 | 3.01 | 3.62 | 1.16 | large only |
 | cat teal | `#5C9C8E` | categorical | 2.83 | 2.51 | 3.03 | 1.03 | **fill only** |
+| olive | `#788C5D` | categorical | 3.27 | 2.91 | 3.50 | 1.12 | large only |
+| fig | `#C46686` | categorical | 3.34 | 2.97 | 3.57 | 1.15 | large only |
+| heather | `#9B8BC7` | categorical | 2.70 | 2.40 | 2.89 | 1.08 | **fill only** |
+| sky | `#6A9BCC` | categorical | 2.61 | 2.31 | 2.79 | 1.12 | **fill only** |
+| cactus | `#BCD1CA` | categorical | 1.43 | 1.27 | 1.52 | 2.05 | **fill only** |
+| oat | `#E3DACC` | categorical | 1.23 | 1.09 | 1.32 | 2.37 | **fill only** |
+| olive text *(derived)* | `#5B6A47` | categorical | 5.19 | 4.61 | 5.55 | 1.78 | any size |
+| fig text *(derived)* | `#A94165` | categorical | 5.15 | 4.57 | 5.50 | 1.76 | any size |
+| heather text *(derived)* | `#6D56AD` | categorical | 5.21 | 4.63 | 5.57 | 1.79 | any size |
+| sky text *(derived)* | `#35689B` | categorical | 5.18 | 4.60 | 5.54 | 1.78 | any size |
+| cactus text *(derived)* | `#4A6C61` | categorical | 5.18 | 4.60 | 5.54 | 1.78 | any size |
+| oat text *(derived)* | `#776241` | categorical | 5.18 | 4.60 | 5.54 | 1.78 | any size |
 
 **Reverse text on the accent field.**
 

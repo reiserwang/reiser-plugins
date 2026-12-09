@@ -177,8 +177,12 @@ def check_fonts(idx, shapes):
                 if not run.text.strip():
                     continue
                 latin = run.font.name
-                if latin and latin != "Arial":
-                    FAIL(f"p{idx}: run set in {latin!r} — this system is Arial only")
+                if latin == "Georgia":
+                    # Reiser Warm v0.15 display face: cover and section titles only
+                    if run.font.size is not None and run.font.size.pt < 30:
+                        FAIL(f"p{idx}: Georgia below 30pt — it is a display face for cover and section titles only")
+                elif latin and latin != "Arial":
+                    FAIL(f"p{idx}: run set in {latin!r} — this system is Arial (Georgia for display titles only)")
                 # a run with no rPr inherits the master, which is correct. Only a run
                 # that sets a latin face and omits the ea face is a real defect: 中文
                 # then falls through to whatever the reader's Windows picks.

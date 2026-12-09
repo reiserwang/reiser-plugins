@@ -15,7 +15,7 @@ This is the single most common defect in both palettes, so it is stated in three
 | Template | Fill-only colour | On its field | Text-safe substitute |
 |---|---|---|---|
 | ANA Blue | sky `#00A3E6` | **2.84:1** — fails at every size | `#0B318F` (11.35:1), or `#00719E` (5.45:1) when the sky hue is the point |
-| Reiser Warm | coral `#CC785C` | **2.92:1** — fails at every size | `#9D5C47` (4.61:1) |
+| Reiser Warm | coral `#CC785C` | **2.92:1** — fails at every size | `#915542` (5.22:1) |
 | Yukima | 常磐木 `#558860` | 3.80:1 — display sizes only | `#4D7B57` (4.50:1) |
 
 Two counterintuitive consequences:

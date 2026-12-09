@@ -20,11 +20,58 @@
     "rule_soft": "#E8E4DF",
     "series": [
       "#CC785C",
+      "#6A9BCC",
+      "#788C5D",
+      "#C46686",
+      "#9B8BC7",
+      "#C28E3D"
+    ],
+    "series_classic": [
+      "#CC785C",
       "#5C7B9C",
       "#6B8E5C",
       "#C28E3D",
       "#8B7BAB",
       "#5C9C8E"
+    ],
+    "section": [
+      {
+        "name": "olive",
+        "fill": "#788C5D",
+        "text_safe": "#5B6A47",
+        "ink": "#1F1E1D"
+      },
+      {
+        "name": "fig",
+        "fill": "#C46686",
+        "text_safe": "#A94165",
+        "ink": "#1F1E1D",
+        "ink_min_px": 24
+      },
+      {
+        "name": "heather",
+        "fill": "#9B8BC7",
+        "text_safe": "#6D56AD",
+        "ink": "#1F1E1D"
+      },
+      {
+        "name": "sky",
+        "fill": "#6A9BCC",
+        "text_safe": "#35689B",
+        "ink": "#1F1E1D"
+      },
+      {
+        "name": "cactus",
+        "fill": "#BCD1CA",
+        "text_safe": "#4A6C61",
+        "ink": "#1F1E1D"
+      },
+      {
+        "name": "oat",
+        "fill": "#E3DACC",
+        "text_safe": "#776241",
+        "ink": "#1F1E1D"
+      }
     ]
   },
   "fonts": {
@@ -33,7 +80,9 @@
     "body": "Arial",
     "body_alt": "微軟正黑體",
     "mono": "Consolas",
-    "mono_alt": "Menlo"
+    "mono_alt": "Menlo",
+    "display": "Georgia",
+    "display_alt": "微軟正黑體"
   },
   "geometry": {
     "radius": 18,
@@ -46,7 +95,7 @@
     "rule_w_hair": 0.75,
     "radius_note": "deck-build takes one radius; the template's own panels run 2.0-26.0pt by role. See references/grid.md."
   },
-  "discipline": "Warm neutral field carries roughly 60% of the surface; charcoal ink plus one supporting tint carries 30%; coral appears on about 10% and never more. Low contrast between the neutrals, high contrast between ink and field. No shadows, no coloured backgrounds beyond the neutral family. accent_ink is charcoal rather than the usual white, because coral is a mid-tone.",
+  "discipline": "Warm neutral field carries roughly 60% of the surface; charcoal ink plus one supporting tint carries 30%; coral appears on about 10% and never more. Low contrast between the neutrals, high contrast between ink and field. No shadows, no coloured backgrounds beyond the neutral family. accent_ink is charcoal rather than the usual white, because coral is a mid-tone. From v0.15 a six-colour secondary family (olive, fig, heather, sky, cactus, oat) marks chapters: full-bleed on Section Dividers in that order, and on content pages only as the eyebrow (text-safe variant) and a short tab on the title rule. Cover and section titles use Georgia as a display face.",
   "never": [
     "coral #CC785C as text on the cream field (2.92:1 — fails at every size; use #915542)",
     "white text on a coral fill (3.28:1 — use charcoal #1F1E1D at 5.08:1)",
@@ -54,7 +103,10 @@
     "more than one accent colour on a page",
     "中文 without font.ea set to 微軟正黑體",
     "the dark deck-build styles — dark-tech, data-journalism, chalkboard",
-    "mixing this identity with ANA Blue in one file"
+    "mixing this identity with ANA Blue in one file",
+    "white or cream text on a secondary fill — charcoal only (fig at display size only)",
+    "a secondary fill as text or hairline on cream — use its text-safe variant",
+    "two chapter colours on one content slide"
   ],
   "proportions": {
     "field_60": [
@@ -72,6 +124,14 @@
       "#CC785C",
       "#915542"
     ],
-    "note": "coral is fill-only, so the accent band never carries type; #915542 is its text-safe stand-in."
+    "note": "coral is fill-only, so the accent band never carries type; #915542 is its text-safe stand-in.",
+    "secondary_10": [
+      "#788C5D",
+      "#C46686",
+      "#9B8BC7",
+      "#6A9BCC",
+      "#BCD1CA",
+      "#E3DACC"
+    ]
   }
 }

@@ -13,11 +13,13 @@ The `.pptx` theme is named `Reiser Warm`:
 | `dk2` / tx2 | `#5C5650` | muted ink |
 | `lt2` / bg2 | `#E8E4DF` | warm grey inset |
 | `accent1` | `#CC785C` | coral — **fill only** |
-| `accent2` | `#5C7B9C` | blue |
-| `accent3` | `#6B8E5C` | sage |
-| `accent4` | `#C28E3D` | gold |
-| `accent5` | `#8B7BAB` | violet |
-| `accent6` | `#5C9C8E` | teal |
+| `accent2` | `#6A9BCC` | sky — secondary, fill only |
+| `accent3` | `#788C5D` | olive — secondary, fill only |
+| `accent4` | `#C46686` | fig — secondary, fill only |
+| `accent5` | `#9B8BC7` | heather — secondary, fill only |
+| `accent6` | `#BCD1CA` | cactus — secondary, fill only |
+
+Theme slots changed in v0.15: `accent2`–`accent6` now carry the secondary section family below. The earlier mid-tones (blue, sage, gold, violet, teal) stay in the palette as the extended chart categorical, so existing charts keep their colours when they set hex values explicitly.
 | `hlink` | `#915542` | links — the text-safe coral |
 | `folHlink` | `#5C5650` | visited |
 
@@ -52,6 +54,31 @@ Cream against warm grey is 1.13:1. That is deliberate — the neutrals are one f
 | Coral deep | `#915542` | **4.61** | Derived text-safe variant. Eyebrows, big numbers, KPI values, links — anywhere the coral hue must be text. |
 
 One accent per page.
+
+
+## Secondary — the section family (added v0.15)
+
+Six warm-muted secondaries, taken from the colour field of Anthropic's *The Complete Guide to Building Skills for Claude* (one colour per chapter divider), so that a long deck has chapters you can see from across the room while the content pages stay cream. They sit in the 10% band with coral: **coral stays the deck's accent; a secondary marks the chapter.**
+
+| Token | Fill | Charcoal on it | On cream as a mark | Text-safe variant | on cream | on warm grey | on cool white |
+|---|---|---|---|---|---|---|---|
+| Olive | `#788C5D` | 4.52 | 3.27 | `#5B6A47` | **5.19** | **4.61** | **5.55** |
+| Fig | `#C46686` | 4.43 — ≥ 24px only | 3.34 | `#A94165` | **5.15** | **4.57** | **5.50** |
+| Heather | `#9B8BC7` | **5.48** | 2.70 | `#6D56AD` | **5.21** | **4.63** | **5.57** |
+| Sky | `#6A9BCC` | **5.69** | 2.61 | `#35689B` | **5.18** | **4.60** | **5.54** |
+| Cactus | `#BCD1CA` | **10.39** | 1.43 | `#4A6C61` | **5.18** | **4.60** | **5.54** |
+| Oat | `#E3DACC` | **12.02** | 1.23 | `#776241` | **5.18** | **4.60** | **5.54** |
+
+Each text-safe variant was walked down its own hue until it clears 4.55:1 on the worst of the three neutral surfaces, the same method as the coral and categorical variants above.
+
+**Where a secondary may go**
+
+- **Section Divider field.** Full-bleed, in this fixed order: Olive → Fig → Heather → Sky → Cactus → Oat, then repeat. Text on it is charcoal `#1F1E1D`, never white or cream. Fig takes charcoal only at display size (the divider title and numeral qualify).
+- **The chapter's content pages.** Each content slide in a chapter carries its chapter colour in two places only: the eyebrow, in the text-safe variant, and a short chapter tab (`56, 138`, `96 × 4`) sitting on the left end of the title rule. The title rule itself stays coral. Nothing else on the page changes colour.
+- **Category coding.** When a deck compares a fixed set of things (three products, four teams), give each one a secondary and keep it for the whole deck: as a chip, a column header bar, a series fill. Use the text-safe variant for any name set in that colour.
+- **Large fills only.** As a mark on cream, Heather, Sky, Cactus and Oat are below 3:1. Use them for areas (bands, bars at least 12pt thick, panel headers), never for hairlines, small icons or text.
+
+**Never:** a secondary as body text (use the text-safe variant), white or cream text on any secondary, two secondaries in one chart series role, or a secondary as the page's emphasis colour on a slide that already uses coral for that job.
 
 ## Two traps
 
@@ -93,20 +120,22 @@ times across the 19 layouts as the accent-as-type — every eyebrow, panel headi
 number. At 4.09 on the inset tint, panel headings inside a card were failing in the shipped
 template.
 
-Chart series order: Coral → Blue → Sage → Gold → Violet → Teal. It alternates warm and cool so adjacent series separate. Mauve and Tan are held back for a seventh and eighth category; needing them usually means the chart should be split.
+Chart series order: Coral → Sky → Olive → Fig → Heather → Gold for a deck that uses the section family; Coral → Blue → Sage → Gold → Violet → Teal for a deck that does not. It alternates warm and cool so adjacent series separate. Mauve and Tan are held back for a seventh and eighth category; needing them usually means the chart should be split.
 
 Project Status spine order: `#CC785C` → `#5C7B9C` → `#6B8E5C` → `#C28E3D`.
 
 ## Typography
 
-Arial (Latin) + 微軟正黑體 (中文). Sizes on the 1440 × 810 pt canvas:
+Arial (Latin) + 微軟正黑體 (中文) for everything except two display slots. **Cover and Section Divider titles set the Latin text in Georgia, regular weight** — a serif display face, as in the source guide, available on every Windows and macOS install; 中文 in those titles stays 微軟正黑體 bold. Sizes on the 1440 × 810 pt canvas:
 
 | Size | Role | Colour |
 |---|---|---|
 | 130pt | Quote opening glyph | `#915542` |
 | 96pt | Big Number | `#915542` |
 | 54pt | KPI value | `#915542` |
-| 40pt | Cover title | `#1F1E1D` on coral |
+| 54pt | Cover title, Georgia regular | `#1F1E1D` on coral |
+| 120pt | Section numeral, Georgia regular | `#1F1E1D` on the section colour |
+| 44pt | Section title, Georgia regular | `#1F1E1D` on the section colour |
 | 34pt | Section / Closing title | `#1F1E1D` on coral |
 | 30pt | Slide title | `#1F1E1D` |
 | 28pt | Quote body | `#1F1E1D` |
