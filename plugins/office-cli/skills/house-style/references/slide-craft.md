@@ -49,7 +49,7 @@ No explanatory line under the title. No caption above a figure or table, and non
 2. **Split left–right, not top–bottom.** Left carries the fact or the figure; right carries what it means. A reader scans a wide 16:9 page horizontally; stacking forces a vertical read the format fights.
 3. **No "POINT" band across the bottom.** The point belongs in the title.
 4. **No floating elements.** Every label, chip and box belongs to a structure — a table cell, a column, a chart axis. A box that appears with no axis to hang from is the single clearest tell of a generated slide.
-5. **The body fills at least 55% of the content band** (`y = 172 → 760`). A page whose lower half is empty was under-thought, not minimal. `check_deck.py` warns below that.
+5. **Cap the words; do not fill the page.** Besides the title: 25 words or 50 字 when presented, 50 or 100 for both uses, 90 or 180 when read alone. Over the cap, move words to the notes, turn them into a visual, or split the slide. Empty space around one strong element is a choice; never add text or boxes to use it up. `slop_check.py` counts this.
 6. **Bottom-align the columns.** In a two-column layout, the left and right blocks end level.
 
 ## 4. Boxes, colour, legends
@@ -100,9 +100,11 @@ A table in this system has an **axis**: rows are the things, columns are the vie
 6. **Cut the AI register.** `leverage`, `utilize`, `seamless`, `holistic`, `best-in-class`, `賦能`, `全面提升`, `深度融合`, `綜上所述`. `check_deck.py` warns on a high-confidence list; the list is a prompt to reread, not a verdict.
 7. **No emoji, no traffic-light tables, no bold scattered for texture.**
 
-## 8. The two review gates
+## 8. The review gates
 
-Neither replaces the other, and neither is optional on a deliverable.
+None replaces another, and none is optional on a deliverable.
+
+**Look first.** Render the deck, then do the squint test and the scores in [`critique.md`](critique.md) § 1 before running a checker, so its findings do not decide what you notice.
 
 **Machine check.**
 
@@ -111,6 +113,8 @@ python3 <house-style>/scripts/check_deck.py deck.pptx --palette 'ANA Blue'
 ```
 
 FAIL count must be 0. Read every WARN and decide — a WARN is a question, not a defect. Then read the printed title column top to bottom and confirm it is one argument.
+
+**Is it generic?** `python3 <house-style>/scripts/slop_check.py deck.pptx --density balanced` finds the tells of a generated deck: equal-box grids, nested cards, side stripes, diagrams with no focal node, repeated skeletons, restated titles. Fix each, or keep it for a reason and pass it to `--allow`.
 
 **Fresh-eye review.** Hand the finished file to an agent that has not seen this conversation — the `Agent` tool, or a new session — with no explanation of how it was built, and ask it to read the deck and report: awkward phrasing, jumps in the logic, a number in a title that disagrees with its page, a title that disagrees with its own figure, an unsupported evaluative word, a page that restates an earlier one.
 

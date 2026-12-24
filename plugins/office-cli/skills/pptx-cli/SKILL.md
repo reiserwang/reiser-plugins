@@ -154,9 +154,13 @@ previous version of the deck — a green run on a file that no longer exists.
 read-through, and fails the deck on an unreplaced `{{placeholder}}`, on a title that promises
 a number its body contradicts, on a title too long for two lines, on a run set in the wrong
 face, and on any colour outside the named palette. It warns on the tells of a deck assembled
-rather than written: label-style titles, one sentence shape repeated across the deck, a body
-filling under 55% of the content band, two spellings of one term, AI register. **FAIL must be 0.**
+rather than written: label-style titles, one sentence shape repeated across the deck, two
+spellings of one term, AI register. **FAIL must be 0.**
 Add `--template` when checking a template file, where `{{placeholders}}` are the point.
+
+Then `python3 <house-style>/scripts/slop_check.py deck.pptx --density balanced` for the tells of
+a generated deck: over-budget text, equal-box grids, nested cards, diagrams with no focal node.
+For "make it better", "too wordy" or "looks generic", start from `house-style/references/critique.md`.
 
 Then the gate no machine can run: hand the file to an agent that has not seen the conversation
 — the `Agent` tool, or a new session — and ask it to read the deck cold and report awkward

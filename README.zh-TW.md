@@ -185,6 +185,7 @@ plugins/office-cli/skills/house-style/
 │   ├── build_layout_catalogue.py   重建各範本的版面型錄
 │   ├── check_deck.py · check_doc.py · check_book.py   三種格式的交付門檻
 │   ├── house_prose.py       用詞漂移與 AI 腔調的共用清單
+│   ├── slop_check.py        檢查簡報是否像自動生成
 │   └── test_checks.py       門檻腳本自我檢查
 └── templates/
     ├── README.md            如何新增範本

@@ -39,7 +39,7 @@ RULE_Y = 142                           # title rule
 FOOTER_Y = 772                         # footer / page number
 CONTENT_BAND = (172.0, 760.0)          # body lives between these
 TITLE_W, TITLE_PT = 1328.0, 30.0       # title box width, size
-# these five carry their own furniture; the standing-furniture and fill checks skip them
+# these five carry their own furniture; the standing-furniture check skips them
 EXEMPT_LAYOUTS = {"cover", "section divider", "closing", "quote", "blank"}
 
 # counters that make a number in a title a promise about the body
@@ -195,31 +195,6 @@ def check_fonts(idx, shapes):
                              f"Windows falls back to a serif")
 
 
-def check_fill_ratio(idx, body):
-    if not body:
-        return
-    top, bot = CONTENT_BAND
-    spans = []
-    for shp in body:
-        y0, y1 = pt(shp.top), pt(shp.top) + pt(shp.height)
-        y0, y1 = max(y0, top), min(y1, bot)
-        if y1 > y0:
-            spans.append((y0, y1))
-    if not spans:
-        return
-    spans.sort()
-    used, cur_s, cur_e = 0.0, *spans[0]
-    for s, e in spans[1:]:
-        if s > cur_e:
-            used += cur_e - cur_s
-            cur_s, cur_e = s, e
-        else:
-            cur_e = max(cur_e, e)
-    used += cur_e - cur_s
-    ratio = used / (bot - top)
-    if ratio < 0.55:
-        WARN(f"p{idx}: body fills {ratio:.0%} of the content band — under 55%, the page reads half-empty")
-
 
 def check_palette(prs, path, palette_name):
     """Every srgbClr on a slide must be in the named palette. Needs contrast.py."""
@@ -335,8 +310,6 @@ def main():
                      f"layout slot; add the placeholder instead:  officecli add "
                      f"<deck> '/slide[{i}]' --type placeholder --prop phType=title")
         if layout not in EXEMPT_LAYOUTS:
-            if not a.template:   # a template or catalogue is unfilled on purpose
-                check_fill_ratio(i, body)
             # the eyebrow, footer and page number live on the layout in this system,
             # so a slide inherits them. Only flag when neither the slide nor its
             # layout carries them — i.e. someone built on Blank or stripped them.
