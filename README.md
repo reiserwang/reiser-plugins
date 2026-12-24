@@ -187,6 +187,7 @@ plugins/office-cli/skills/house-style/
 │   ├── build_layout_catalogue.py   rebuilds every layout catalogue
 │   ├── check_deck.py · check_doc.py · check_book.py   the per-format gates
 │   ├── house_prose.py       shared term-drift and AI-register lists
+│   ├── slop_check.py        tells of a generated-looking deck
 │   └── test_checks.py       self-check for the gates
 └── templates/
     ├── README.md            how to add another template

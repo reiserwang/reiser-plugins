@@ -31,7 +31,7 @@ Run `deck-design`. It fixes the communication contract, picks a narrative mode, 
 
 Two of its choices are pre-decided here — override its defaults:
 
-**Density.** These decks are read on a laptop or printed, not projected. Use `text` for board, regulator, investor and analyst material; `balanced` for internal review. Reserve `presentation` for an actual stage.
+**Density.** These decks are read on a laptop or printed, not projected. Use `text` for board, regulator, investor and analyst material; `balanced` for internal review. Use `presentation` whenever someone will present it live, including an internal review.
 
 **Visual style.** Pick the *discipline*, then swap in the template identity:
 

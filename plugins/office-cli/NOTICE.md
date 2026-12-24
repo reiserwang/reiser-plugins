@@ -52,3 +52,12 @@ MIT License
 
 Copyright (c) 2025 Cathryn Lavery
 ```
+
+## Impeccable
+
+`skills/house-style/references/critique.md` and the rule ideas in
+`skills/house-style/scripts/slop_check.py` are adapted from **Impeccable** by Paul Bakaus —
+https://github.com/pbakaus/impeccable — licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). Changed: rewritten for slides, rescored on eight
+deck lenses, interface-only material removed. The checker is new code; none of Impeccable's is
+included.

@@ -39,6 +39,7 @@ Everything a session would otherwise retype as shell is a script:
 | `skills/house-style/scripts/check_book.py` | The Excel gate — placeholders, evaluated formula errors, unfrozen headers, palette, red negatives, columns that will render `######` |
 | `skills/house-style/scripts/contrast.py` | Regenerates the contrast matrix; `--check` verifies tokens against the `.pptx` files |
 | `skills/house-style/scripts/build_layout_catalogue.py` | Rebuilds every layout catalogue from the templates |
+| `skills/house-style/scripts/slop_check.py` | Fifteen advisory checks for the tells of a generated deck, on any `.pptx`. Pairs with `references/critique.md` |
 | `skills/house-style/scripts/test_checks.py` | Self-check: builds a broken `.docx`, `.xlsx` and `.pptx` and asserts each gate still catches its own fixture |
 
 A batch is atomic by default, so a build is one reviewable JSON file that either applies or does not — and a rebuild is an edit to that file rather than a hundred re-typed commands.

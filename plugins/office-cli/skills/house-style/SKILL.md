@@ -55,6 +55,7 @@ Adding a template means adding a folder with those four files and one row to the
 | A **report, memo, board paper, meeting record** | `docx-cli` ([`references/pipelines.md`](references/pipelines.md) § B) |
 | A **financial model, KPI workbook, budget** | `xlsx-cli` |
 | A **diagram** — architecture, process, risk, data flow, hierarchy, timeline | [`diagram-design`](../diagram-design/SKILL.md). Generate the profile from this template's `theme.json` first: `python3 ../diagram-design/scripts/make_profile.py <template>`. |
+| **Critique a deck**, or fix one that feels generic, wordy or flat | [`references/critique.md`](references/critique.md), then `pptx-cli` for the edits. Fonts, weights and palette stay as they are. |
 | "Which layout should this be?" | [`references/layouts.md`](references/layouts.md) — 19 named layouts with exact geometry |
 
 Two routing mistakes account for most wasted work:
@@ -68,7 +69,9 @@ Two routing mistakes account for most wasted work:
 
 **Canvas: 1440 × 810 pt** (16:9). Margin 56pt, content band `x = 56 → 1384` (width 1328), gutter 16.2pt. Full geometry in [`references/grid.md`](references/grid.md).
 
-**Read, not projected.** The upstream OfficeCLI pptx skill mandates ≥36pt titles — **that rule does not apply here and must be overridden.** These are dense, analyst-style documents reviewed on a laptop or printed. Titles are 30pt on a 1440pt canvas, which is 20pt on a conventional 960pt canvas. The measured scale is in each template's `palette.md`.
+**Read by default, presented when asked.** The scale below is for decks read on a laptop or in print. When someone will present the deck, use a one-line title at 40pt, body at 24pt or larger, and the 25-word cap (`slop_check.py --density presentation`); the grid and furniture do not change.
+
+**The reading scale.** The upstream OfficeCLI pptx skill mandates ≥36pt titles — **that rule does not apply here and must be overridden.** These are dense, analyst-style documents reviewed on a laptop or printed. Titles are 30pt on a 1440pt canvas, which is 20pt on a conventional 960pt canvas. The measured scale is in each template's `palette.md`.
 
 **Standing furniture.** Every content slide carries an eyebrow, a title, the rule under it, a footer and a page number. Omitting them is an incomplete deliverable, not a minimal one. Three layouts are deliberate exceptions: **Quote** and **Blank** ship without the eyebrow / title / rule trio, and **Cover** / **Section Divider** / **Closing** carry their own furniture instead.
 
@@ -115,6 +118,7 @@ Two content failure modes to watch for regardless of the source:
    python3 scripts/check_book.py book.xlsx   --palette '<template name>'   # Excel
    ```
    For a deck it reads what `view issues` and `contrast.py` cannot: the title column, the agreement between a number in a title and the body under it, unreplaced placeholders, off-palette colour, and the tells of a deck assembled rather than written. Read every WARN and decide; a WARN is a question, not a defect.
+   For a deck, also run `python3 scripts/slop_check.py deck.pptx --density <presentation|balanced|text>`, after step 3's look. It finds what makes a deck read as generated.
 3. **Render it and look at it.** `officecli view <file> screenshot --grid --out contact.png`, then read the PNG. Grid drift and text overflow are invisible in the DOM and obvious in an image.
 4. Confirm eyebrow, title rule, footer and page number are on every content slide.
 5. Confirm no Calibri survived, no off-palette colour crept in, and 中文 has a real CJK face set.
@@ -129,6 +133,7 @@ Two content failure modes to watch for regardless of the source:
 - [`references/theme-summary.html`](references/theme-summary.html) — the whole system on one page: the five palettes compared side by side with hex and measured ratio, the shared type scale, the Windows / macOS / web font stacks, the canvas and standing furniture, the nineteen layouts and the four gates. Open it in a browser; start here when picking a template.
 - [`references/layout-catalogue/`](references/layout-catalogue/) — one `.pptx` per template: 19 slides, one per named layout, every placeholder labelled with its index, name and geometry, plus two reference pages — the 60-30-10 bands with HEX, RGB and measured ratio, and the chart ramp with the Windows / macOS / web type stack. Open one to pick a layout without guessing. Regenerate with `scripts/build_layout_catalogue.py` after any change to a template.
 - [`references/slide-craft.md`](references/slide-craft.md) — **read before writing slides.** Titles, layout, tables, charts, prose and the two review gates: what makes a slide worth showing, as opposed to correctly formatted. Adapted from [consulting-pptx-skill](https://github.com/gozen3ji/consulting-pptx-skill) (MIT).
+- [`references/critique.md`](references/critique.md) — how to review and sharpen a deck: squint test, eight scored lenses, P0–P3 severity, one move per slide, the generic-deck tells. Adapted from [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0).
 - [`references/grid.md`](references/grid.md) — canvas, margins, the column arithmetic, vertical rhythm, unit conversions to `deck-build`
 - [`references/layouts.md`](references/layouts.md) — all 19 layouts, every shape, exact coordinates
 - [`references/pipelines.md`](references/pipelines.md) — the `deck-design` → `deck-build` pipeline, and the Word / Excel path
@@ -139,6 +144,7 @@ Two content failure modes to watch for regardless of the source:
 - [`scripts/contrast.py`](scripts/contrast.py) — regenerates the matrix (`--write`) and verifies tokens against the `.pptx` files (`--check`)
 - [`scripts/build_layout_catalogue.py`](scripts/build_layout_catalogue.py) — rebuilds every layout catalogue from the templates and `contrast.py`, so the swatch pages can never drift from the palette they document
 - [`scripts/check_deck.py`](scripts/check_deck.py) — the deck gate. Prints the title column; fails on placeholders, title/body number disagreement, wrong typeface, off-palette colour; warns on the assembly tells
+- [`scripts/slop_check.py`](scripts/slop_check.py) — fifteen checks for a generic-looking deck, on any `.pptx`; `--list-rules` prints them. Advisory unless `--strict`
 - [`scripts/check_doc.py`](scripts/check_doc.py) — the Word gate. Prints the heading outline; fails on placeholders, a non-house face, off-palette colour, and 中文 with no East Asian font set; warns on missing footers, heading jumps, unfilled table headers
 - [`scripts/check_book.py`](scripts/check_book.py) — the Excel gate. Fails on placeholders, evaluated formula errors, an unfrozen header, off-palette colour, red negatives; warns on a column too narrow for its contents
 - [`scripts/house_prose.py`](scripts/house_prose.py) — the shared prose tells (terminology drift, AI register) used by the deck and Word gates
